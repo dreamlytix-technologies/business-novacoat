@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ShieldCheck, Sparkles, Droplets, Hammer } from "lucide-react";
+import { ArrowUpRight, ShieldCheck, Sparkles, Hammer } from "lucide-react";
 import Reveal from "../components/Reveal.jsx";
 import SectionLabel from "../components/SectionLabel.jsx";
 import { services } from "../data/services.js";
-import { surfaces, process, valuePromises, stats, testimonials } from "../data/content.js";
+import { surfaces, process, valuePromises, stats } from "../data/content.js";
+import animeshPortrait from "../assets/team/animesh.jpg";
 import { site } from "../data/site.js";
 
 export default function Home() {
@@ -18,7 +19,6 @@ export default function Home() {
       <SurfacesShowcase />
       <StatsBand />
       <FounderQuote />
-      <TestimonialsSection />
     </>
   );
 }
@@ -360,13 +360,13 @@ function StatsBand() {
   return (
     <section className="relative overflow-hidden border-b border-gold-400/10 bg-ink-950 py-20 lg:py-24">
       <div className="pinstripe absolute inset-0 opacity-30" />
-      <div className="relative mx-auto grid max-w-[1400px] grid-cols-2 gap-y-12 px-6 lg:grid-cols-4 lg:px-10">
+      <div className="relative mx-auto grid max-w-[1400px] grid-cols-1 gap-y-12 px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-10">
         {stats.map((s, i) => (
           <Reveal key={s.label} delay={i * 0.08}>
             <div className="border-l border-gold-400/30 pl-6">
-              <p className="marker-num text-5xl text-bone-50 md:text-7xl">{s.number}</p>
-              <p className="mt-3 font-mono text-[0.7rem] tracking-[0.28em] uppercase text-bone-100/60">
-                {s.label}
+              <p className="font-display text-2xl text-bone-50 md:text-3xl">{s.label}</p>
+              <p className="mt-3 text-sm leading-relaxed text-bone-100/65">
+                {s.body}
               </p>
             </div>
           </Reveal>
@@ -384,15 +384,15 @@ function FounderQuote() {
           <Reveal className="lg:col-span-4">
             <div className="relative mx-auto aspect-[4/5] max-w-sm overflow-hidden border border-gold-400/20 lg:max-w-none">
               <img
-                src="https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?q=80&w=1600&auto=format&fit=crop"
-                alt="Crew on site"
-                className="h-full w-full object-cover"
+                src={animeshPortrait}
+                alt="Animesh Das, Founder of Novacoat"
+                className="h-full w-full object-cover object-top"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-transparent" />
               <div className="absolute inset-x-5 bottom-5">
-                <p className="eyebrow text-gold-400/90">Murshidabad, 2025</p>
-                <p className="mt-1.5 font-display text-base text-bone-50">Quality walk-through</p>
+                <p className="eyebrow text-gold-400/90">Murshidabad · Founder</p>
+                <p className="mt-1.5 font-display text-base text-bone-50">Animesh Das</p>
               </div>
             </div>
           </Reveal>
@@ -426,37 +426,4 @@ function FounderQuote() {
   );
 }
 
-function TestimonialsSection() {
-  return (
-    <section className="relative border-b border-gold-400/10 bg-ink-900 py-28 lg:py-36">
-      <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <SectionLabel number="06" label="In Their Words" />
-            <Reveal>
-              <h2 className="mt-6 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight text-bone-50 md:text-6xl">
-                What clients{" "}
-                <span className="font-display-wonk italic font-light text-gold-300">say after</span> the handover.
-              </h2>
-            </Reveal>
-          </div>
-        </div>
-        <div className="mt-16 grid gap-px border border-gold-400/20 bg-gold-400/15 lg:grid-cols-3">
-          {testimonials.map((t, i) => (
-            <Reveal key={i} delay={i * 0.08} className="bg-ink-900 p-8 lg:p-10">
-              <Droplets size={20} className="text-gold-400" />
-              <p className="mt-6 text-base leading-relaxed text-bone-50">"{t.quote}"</p>
-              <div className="mt-8 border-t border-gold-400/20 pt-5">
-                <p className="font-display text-base text-bone-50">{t.author}</p>
-                <p className="font-mono text-[0.65rem] tracking-[0.24em] uppercase text-bone-100/50">
-                  {t.org}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
