@@ -1,37 +1,24 @@
+import surfaceLiving from "../assets/services/surface-living.jpg";
+import surfaceBedroom from "../assets/services/surface-bedroom.jpg";
+import surfaceDining from "../assets/services/surface-dining.jpg";
+import surfaceOffice from "../assets/services/surface-office.jpg";
+import surfaceTerrace from "../assets/services/surface-terrace.jpg";
+import surfaceIndustrial from "../assets/services/surface-industrial.jpg";
+
 export const brands = [
   { name: "Asian Paints" },
   { name: "Birla Opus" },
   { name: "Berger" },
   { name: "Nerolac" },
-  { name: "Dulux" },
-  { name: "Indigo" },
 ];
 
 export const surfaces = [
-  {
-    label: "Offices",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop",
-  },
-  {
-    label: "Retail Spaces",
-    image: "https://images.unsplash.com/photo-1604754742629-3e5728249d73?q=80&w=2070&auto=format&fit=crop",
-  },
-  {
-    label: "Hospitality",
-    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop",
-  },
-  {
-    label: "Industrial",
-    image: "https://images.unsplash.com/photo-1565793979206-6d8505086f17?q=80&w=2070&auto=format&fit=crop",
-  },
-  {
-    label: "Institutions",
-    image: "https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=2206&auto=format&fit=crop",
-  },
-  {
-    label: "Residences",
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop",
-  },
+  { label: "Living Rooms", image: surfaceLiving },
+  { label: "Bedrooms", image: surfaceBedroom },
+  { label: "Dining Areas", image: surfaceDining },
+  { label: "Offices", image: surfaceOffice },
+  { label: "Terraces", image: surfaceTerrace },
+  { label: "Industrial Floors", image: surfaceIndustrial },
 ];
 
 export const process = [
@@ -74,97 +61,10 @@ export const valuePromises = [
   { label: "Support That Cares", body: "Direct line to the founder, instant response and after-care for every project." },
 ];
 
-export const milestones = [
-  { year: "2018", body: "Novacoat founded in Murshidabad with one crew and a brush." },
-  { year: "2020", body: "Specialised coatings practice added — epoxy floors and anti-corrosive systems." },
-  { year: "2022", body: "Brand registered. First multi-state hospitality programme delivered." },
-  { year: "2024", body: "Pan-India service launch. 500+ projects across seven service lines." },
-  { year: "2026", body: "Today — premium finish, lasting impression, across every business." },
-];
-
-export const testimonials = [
-  {
-    quote:
-      "The crew finished a 40,000 sq ft warehouse waterproofing two days ahead of schedule, with photos sent daily. We had no leaks through the next two monsoons.",
-    author: "Operations Head",
-    org: "Logistics group, Kolkata",
-  },
-  {
-    quote:
-      "We've worked with three painters over five years. Novacoat is the only one who treated our reception lobby like it mattered to them. The metallic finish looks unreal.",
-    author: "Hotelier",
-    org: "Boutique resort, Siliguri",
-  },
-  {
-    quote:
-      "Animesh personally walked the site before the quote and again at handover. That kind of ownership is rare.",
-    author: "Plant Manager",
-    org: "Manufacturing facility, Howrah",
-  },
-];
-
-export const projects = [
-  {
-    title: "Crescent Tower — Lobby Refit",
-    type: "Commercial",
-    location: "Kolkata, WB",
-    year: "2025",
-    image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=2069&auto=format&fit=crop",
-  },
-  {
-    title: "Aurelia Hotel — Stucco Walls",
-    type: "Hospitality",
-    location: "Siliguri, WB",
-    year: "2025",
-    image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=2070&auto=format&fit=crop",
-  },
-  {
-    title: "Greenline Logistics — Epoxy Floors",
-    type: "Industrial",
-    location: "Howrah, WB",
-    year: "2024",
-    image: "https://images.unsplash.com/photo-1565793979206-6d8505086f17?q=80&w=2070&auto=format&fit=crop",
-  },
-  {
-    title: "Maple Residency — Exterior",
-    type: "Residential",
-    location: "Murshidabad, WB",
-    year: "2024",
-    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075&auto=format&fit=crop",
-  },
-  {
-    title: "Bidhan Auditorium — Heritage Wall",
-    type: "Institutional",
-    location: "Berhampore, WB",
-    year: "2024",
-    image: "https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=2206&auto=format&fit=crop",
-  },
-  {
-    title: "Sage Apartments — Waterproofing",
-    type: "Residential",
-    location: "Asansol, WB",
-    year: "2023",
-    image: "https://images.unsplash.com/photo-1582407947304-fd86f028f716?q=80&w=2096&auto=format&fit=crop",
-  },
-  {
-    title: "Iron & Co. — Anti-Corrosive Steel",
-    type: "Industrial",
-    location: "Durgapur, WB",
-    year: "2023",
-    image: "https://images.unsplash.com/photo-1581094488379-6c2cf7b59f37?q=80&w=2070&auto=format&fit=crop",
-  },
-  {
-    title: "Marble Lane Villa — Metallic Wall",
-    type: "Residential",
-    location: "Salt Lake, WB",
-    year: "2023",
-    image: "https://images.unsplash.com/photo-1503594384566-461fe158e797?q=80&w=2070&auto=format&fit=crop",
-  },
-];
-
+// Brochure-supported value pillars (no fabricated numbers).
 export const stats = [
-  { number: "500+", label: "Projects delivered" },
-  { number: "07", label: "Service lines" },
-  { number: "8yr", label: "Of craft & coatings" },
-  { number: "100%", label: "Leak-free assurance" },
+  { label: "Premium Materials", body: "Asian Paints · Birla Opus · Berger · Nerolac" },
+  { label: "Expert Workmanship", body: "Trained crews and senior foremen on every site." },
+  { label: "100% Leak-Free", body: "Written assurance on every waterproofing project." },
+  { label: "On-Time Delivery", body: "Schedules honoured. Site cleaned. Client signed off." },
 ];
