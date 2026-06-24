@@ -29,7 +29,7 @@ export const site = {
     phone: "6295696161",
   },
   social: [
-    { label: "Facebook", href: "https://facebook.com/", short: "FB" },
+    { label: "Facebook", href: "https://www.facebook.com/share/1HKEnCnfTF/", short: "FB" },
     { label: "Instagram", href: "https://instagram.com/", short: "IG" },
     { label: "WhatsApp", href: "https://wa.me/919800667090", short: "WA" },
     { label: "YouTube", href: "https://youtube.com/", short: "YT" },
