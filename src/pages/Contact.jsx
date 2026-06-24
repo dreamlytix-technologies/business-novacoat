@@ -117,9 +117,11 @@ export default function Contact() {
                 <div className="aspect-[4/3] w-full overflow-hidden">
                   <iframe
                     title="Novacoat studio location"
-                    src="https://www.openstreetmap.org/export/embed.html?bbox=88.20%2C24.10%2C88.45%2C24.30&layer=mapnik&marker=24.18,88.27"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3388.763198220927!2d88.05439147536025!3d24.52683137814867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39fa4908f33c6571%3A0x159883365efe3161!2sNOVACOAT%20Painting%20Services!5e1!3m2!1sen!2sin!4v1782285548886!5m2!1sen!2sin"
                     className="h-full w-full grayscale-[40%] contrast-110"
                     loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
                   />
                 </div>
                 <div className="p-8">
