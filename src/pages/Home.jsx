@@ -382,7 +382,7 @@ function FounderQuote() {
       <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           <Reveal className="lg:col-span-4">
-            <div className="relative mx-auto aspect-[4/5] max-w-sm overflow-hidden border border-gold-400/20 lg:max-w-none">
+            <div className="relative mx-auto aspect-[4/5] max-w-xs overflow-hidden rounded-[2rem] border border-gold-400/20 sm:max-w-sm">
               <img
                 src={animeshPortrait}
                 alt="Animesh Das, Founder of Novacoat"
@@ -390,7 +390,7 @@ function FounderQuote() {
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-transparent" />
-              <div className="absolute inset-x-5 bottom-5">
+              <div className="absolute inset-x-6 bottom-6">
                 <p className="eyebrow text-gold-400/90">Murshidabad · Founder</p>
                 <p className="mt-1.5 font-display text-base text-bone-50">Animesh Das</p>
               </div>
