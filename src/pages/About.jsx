@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, UserRound } from "lucide-react";
 import PageHeader from "../components/PageHeader.jsx";
 import Reveal from "../components/Reveal.jsx";
 import SectionLabel from "../components/SectionLabel.jsx";
@@ -99,13 +99,22 @@ export default function About() {
           <div className="mt-16 grid gap-px overflow-hidden border border-gold-400/20 bg-gold-400/15 md:grid-cols-3">
             {team.map((m, i) => (
               <Reveal key={m.name} delay={i * 0.1} className="bg-ink-900">
-                <div className="relative aspect-[4/5] overflow-hidden">
+                <div className="relative aspect-[4/3] overflow-hidden">
                   {m.image ? (
-                    <img src={m.image} alt={m.name} loading="lazy" className="h-full w-full object-cover object-top" />
+                    <img
+                      src={m.image}
+                      alt={m.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top grayscale contrast-[1.08] brightness-95 transition duration-700 hover:grayscale-0"
+                    />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-ink-950">
-                      <span className="font-display text-7xl text-gold-300/40">{m.initials}</span>
+                    <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-ink-950">
+                      <UserRound className="h-16 w-16 text-gold-300/30" strokeWidth={1} />
+                      <span className="font-mono text-[0.65rem] tracking-[0.3em] uppercase text-gold-300/40">{m.initials}</span>
                     </div>
+                  )}
+                  {m.image && (
+                    <div className="pointer-events-none absolute inset-0 bg-gold-400/10 mix-blend-overlay" />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-transparent" />
                   <span className="absolute right-4 top-4 inline-flex h-12 w-12 items-center justify-center border border-gold-400/40 bg-ink-950/60 font-mono text-[0.6rem] tracking-widest text-gold-300">
