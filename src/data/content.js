@@ -5,13 +5,6 @@ import surfaceOffice from "../assets/services/surface-office.jpg";
 import surfaceTerrace from "../assets/services/surface-terrace.jpg";
 import surfaceIndustrial from "../assets/services/surface-industrial.jpg";
 
-export const brands = [
-  { name: "Asian Paints" },
-  { name: "Birla Opus" },
-  { name: "Berger" },
-  { name: "Nerolac" },
-];
-
 export const surfaces = [
   { label: "Living Rooms", image: surfaceLiving },
   { label: "Bedrooms", image: surfaceBedroom },
