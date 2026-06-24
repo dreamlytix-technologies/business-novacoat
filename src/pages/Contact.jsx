@@ -8,6 +8,37 @@ import { services } from "../data/services.js";
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const payload = Object.fromEntries(new FormData(form).entries());
+
+    // Honeypot: bots fill the hidden field, humans don't.
+    if (payload._honey) return;
+
+    setError("");
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = await res.json().catch(() => ({}));
+      if (res.ok && result.success) {
+        setSubmitted(true);
+      } else {
+        setError(result.error || "Something went wrong. Please call or WhatsApp us instead.");
+      }
+    } catch {
+      setError(`Network error. Please call or WhatsApp us on ${site.contact.phone}.`);
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   return (
     <>
@@ -59,13 +90,16 @@ export default function Contact() {
                 </div>
               </Reveal>
             ) : (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSubmitted(true);
-                }}
-                className="mt-12 space-y-8"
-              >
+              <form onSubmit={handleSubmit} className="mt-12 space-y-8">
+                {/* Honeypot — hidden from users, catches bots */}
+                <input
+                  type="text"
+                  name="_honey"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="hidden"
+                  aria-hidden="true"
+                />
                 <Reveal>
                   <div className="grid gap-6 sm:grid-cols-2">
                     <Field label="Your Name" name="name" placeholder="Full name" required />
@@ -99,12 +133,14 @@ export default function Contact() {
                     </p>
                     <button
                       type="submit"
-                      className="group inline-flex items-center gap-4 bg-gold-400 px-8 py-5 font-mono text-xs uppercase tracking-[0.24em] text-ink-950 transition hover:bg-gold-300"
+                      disabled={submitting}
+                      className="group inline-flex items-center gap-4 bg-gold-400 px-8 py-5 font-mono text-xs uppercase tracking-[0.24em] text-ink-950 transition hover:bg-gold-300 disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      Send the message
+                      {submitting ? "Sending…" : "Send the message"}
                       <ArrowUpRight size={16} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </button>
                   </div>
+                  {error && <p className="mt-4 text-sm text-red-300/90">{error}</p>}
                 </Reveal>
               </form>
             )}
