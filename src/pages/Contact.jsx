@@ -1,5 +1,12 @@
 import { useState } from "react";
-import { ArrowUpRight, Mail, MapPin, Phone, MessageCircle, CheckCircle2 } from "lucide-react";
+import {
+  ArrowUpRight,
+  Mail,
+  MapPin,
+  Phone,
+  MessageCircle,
+  CheckCircle2,
+} from "lucide-react";
 import PageHeader from "../components/PageHeader.jsx";
 import Reveal from "../components/Reveal.jsx";
 import SectionLabel from "../components/SectionLabel.jsx";
@@ -16,25 +23,42 @@ export default function Contact() {
     const form = e.currentTarget;
     const payload = Object.fromEntries(new FormData(form).entries());
 
-    // Honeypot: bots fill the hidden field, humans don't.
-    if (payload._honey) return;
+    // Honeypot: bots fill the hidden field, humans don't. Feign success.
+    if (payload._honey) {
+      setSubmitted(true);
+      return;
+    }
+    delete payload._honey;
 
     setError("");
     setSubmitting(true);
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: import.meta.env.VITE_WEB3FORMS_KEY,
+          ...payload,
+          subject: `New enquiry from ${payload.name || "Novacoat website"}`,
+          from_name: "Novacoat Website",
+        }),
       });
       const result = await res.json().catch(() => ({}));
       if (res.ok && result.success) {
         setSubmitted(true);
       } else {
-        setError(result.error || "Something went wrong. Please call or WhatsApp us instead.");
+        setError(
+          result.message ||
+            "Something went wrong. Please call or WhatsApp us instead.",
+        );
       }
     } catch {
-      setError(`Network error. Please call or WhatsApp us on ${site.contact.phone}.`);
+      setError(
+        `Network error. Please call or WhatsApp us on ${site.contact.phone}.`,
+      );
     } finally {
       setSubmitting(false);
     }
@@ -48,7 +72,9 @@ export default function Contact() {
         italic="walk-through."
         lead={
           <>
-            Send us a message, call the founder directly, or just drop a WhatsApp. We'll respond within working hours and schedule a free site visit at your convenience — no obligation, no pressure.
+            Send us a message, call the founder directly, or just drop a
+            WhatsApp. We'll respond within working hours and schedule a free
+            site visit at your convenience — no obligation, no pressure.
           </>
         }
         image="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop"
@@ -57,10 +83,33 @@ export default function Contact() {
       {/* Contact cards */}
       <section className="border-b border-gold-400/10 py-20">
         <div className="mx-auto grid max-w-[1400px] gap-px overflow-hidden border border-gold-400/20 bg-gold-400/15 px-6 lg:grid-cols-4 lg:px-10">
-          <Card icon={<Phone size={18} />} label="Call" value={site.contact.phone} sub={site.founder.name} href={`tel:${site.contact.phone}`} />
-          <Card icon={<MessageCircle size={18} />} label="WhatsApp" value={site.contact.phone} sub="Instant response" href={`https://wa.me/91${site.contact.phone}`} />
-          <Card icon={<Mail size={18} />} label="Email" value={site.contact.email} sub="Quotes & tenders" href={`mailto:${site.contact.email}`} />
-          <Card icon={<MapPin size={18} />} label="Studio" value={`${site.location.city}, ${site.location.state}`} sub={`PIN ${site.location.pin}`} />
+          <Card
+            icon={<Phone size={18} />}
+            label="Call"
+            value={site.contact.phone}
+            sub={site.founder.name}
+            href={`tel:${site.contact.phone}`}
+          />
+          <Card
+            icon={<MessageCircle size={18} />}
+            label="WhatsApp"
+            value={site.contact.phone}
+            sub="Instant response"
+            href={`https://wa.me/91${site.contact.phone}`}
+          />
+          <Card
+            icon={<Mail size={18} />}
+            label="Email"
+            value={site.contact.email}
+            sub="Quotes & tenders"
+            href={`mailto:${site.contact.email}`}
+          />
+          <Card
+            icon={<MapPin size={18} />}
+            label="Studio"
+            value={`${site.location.city}, ${site.location.state}`}
+            sub={`PIN ${site.location.pin}`}
+          />
         </div>
       </section>
 
@@ -70,9 +119,11 @@ export default function Contact() {
           <div className="lg:col-span-7">
             <SectionLabel number="01" label="Tell us about the surface" />
             <Reveal>
-              <h2 className="mt-6 font-display text-4xl leading-[1.05] tracking-tight text-bone-50 md:text-5xl">
+              <h2 className="mt-6 font-display text-3xl leading-[1.05] tracking-tight text-bone-50 md:text-4xl">
                 A few details and{" "}
-                <span className="font-display-wonk italic font-light text-gold-300">we'll handle the rest.</span>
+                <span className="font-display-wonk italic font-light text-gold-300">
+                  we'll handle the rest.
+                </span>
               </h2>
             </Reveal>
 
@@ -80,17 +131,25 @@ export default function Contact() {
               <Reveal>
                 <div className="mt-12 border border-gold-400/30 bg-ink-900 p-10">
                   <CheckCircle2 className="text-gold-400" size={40} />
-                  <p className="mt-6 font-display text-3xl text-bone-50">Thank you.</p>
+                  <p className="mt-6 font-display text-3xl text-bone-50">
+                    Thank you.
+                  </p>
                   <p className="mt-4 max-w-lg text-base leading-relaxed text-bone-100/70">
-                    Your message is in. {site.founder.name} or {site.associate.name} will reach out shortly to schedule a free site visit. If it's urgent, call us on{" "}
-                    <a href={`tel:${site.contact.phone}`} className="text-gold-300 underline-offset-4 hover:underline">
+                    Your message is in. {site.founder.name} or{" "}
+                    {site.associate.name} will reach out shortly to schedule a
+                    free site visit. If it's urgent, call us on{" "}
+                    <a
+                      href={`tel:${site.contact.phone}`}
+                      className="text-gold-300 underline-offset-4 hover:underline"
+                    >
                       {site.contact.phone}
-                    </a>.
+                    </a>
+                    .
                   </p>
                 </div>
               </Reveal>
             ) : (
-              <form onSubmit={handleSubmit} className="mt-12 space-y-8">
+              <form onSubmit={handleSubmit} className="mt-10 space-y-6">
                 {/* Honeypot — hidden from users, catches bots */}
                 <input
                   type="text"
@@ -101,14 +160,29 @@ export default function Contact() {
                   aria-hidden="true"
                 />
                 <Reveal>
-                  <div className="grid gap-6 sm:grid-cols-2">
-                    <Field label="Your Name" name="name" placeholder="Full name" required />
-                    <Field label="Phone" name="phone" placeholder="Mobile number" required />
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <Field
+                      label="Your Name"
+                      name="name"
+                      placeholder="Full name"
+                      required
+                    />
+                    <Field
+                      label="Phone"
+                      name="phone"
+                      placeholder="Mobile number"
+                      required
+                    />
                   </div>
                 </Reveal>
                 <Reveal delay={0.05}>
-                  <div className="grid gap-6 sm:grid-cols-2">
-                    <Field label="Email" name="email" type="email" placeholder="you@email.com" />
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <Field
+                      label="Email"
+                      name="email"
+                      type="email"
+                      placeholder="you@email.com"
+                    />
                     <SelectField label="Service Required" name="service">
                       <option value="">— Select a service —</option>
                       {services.map((s) => (
@@ -121,26 +195,42 @@ export default function Contact() {
                   </div>
                 </Reveal>
                 <Reveal delay={0.1}>
-                  <Field label="City / Location" name="city" placeholder="Where's the project located?" />
+                  <Field
+                    label="City / Location"
+                    name="city"
+                    placeholder="Where's the project located?"
+                  />
                 </Reveal>
                 <Reveal delay={0.15}>
-                  <TextArea label="Project Details" name="message" placeholder="Approximate area, surface condition, timeline, anything we should know." rows={5} />
+                  <TextArea
+                    label="Project Details"
+                    name="message"
+                    placeholder="Approximate area, surface condition, timeline, anything we should know."
+                    rows={4}
+                  />
                 </Reveal>
                 <Reveal delay={0.2}>
-                  <div className="flex flex-wrap items-center justify-between gap-6 border-t border-gold-400/15 pt-8">
+                  <div className="flex flex-wrap items-center justify-between gap-6 border-t border-gold-400/15 pt-6">
                     <p className="max-w-sm text-xs text-bone-100/50">
-                      By submitting, you'll be contacted by the Novacoat team for a free site visit. We don't sell or share your details.
+                      By submitting, you'll be contacted by the Novacoat team
+                      for a free site visit. We don't sell or share your
+                      details.
                     </p>
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="group inline-flex items-center gap-4 bg-gold-400 px-8 py-5 font-mono text-xs uppercase tracking-[0.24em] text-ink-950 transition hover:bg-gold-300 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="group inline-flex items-center gap-4 bg-gold-400 px-7 py-4 font-mono text-xs uppercase tracking-[0.24em] text-ink-950 transition hover:bg-gold-300 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {submitting ? "Sending…" : "Send the message"}
-                      <ArrowUpRight size={16} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      <ArrowUpRight
+                        size={16}
+                        className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      />
                     </button>
                   </div>
-                  {error && <p className="mt-4 text-sm text-red-300/90">{error}</p>}
+                  {error && (
+                    <p className="mt-4 text-sm text-red-300/90">{error}</p>
+                  )}
                 </Reveal>
               </form>
             )}
@@ -161,35 +251,22 @@ export default function Contact() {
                   />
                 </div>
                 <div className="p-8">
-                  <p className="font-display text-2xl text-bone-50">{site.brand} Studio</p>
-                  <p className="mt-2 text-sm leading-relaxed text-bone-100/60">
-                    Village: {site.location.village}, PO: {site.location.po}<br />
-                    {site.location.city} – {site.location.pin}<br />
-                    {site.location.state}, {site.location.country}
+                  <p className="font-display text-2xl text-bone-50">
+                    {site.brand} Studio
                   </p>
+
                   <div className="mt-6 border-t border-gold-400/15 pt-6">
                     <p className="font-mono text-[0.65rem] uppercase tracking-widest text-gold-400/80">
                       Working hours
                     </p>
-                    <p className="mt-2 text-sm text-bone-100/70">Monday — Saturday · 09:00 – 19:00</p>
-                    <p className="text-sm text-bone-100/70">Sunday · By appointment</p>
+                    <p className="mt-2 text-sm text-bone-100/70">
+                      Monday — Saturday · 09:00 – 19:00
+                    </p>
+                    <p className="text-sm text-bone-100/70">
+                      Sunday · By appointment
+                    </p>
                   </div>
                 </div>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <div className="mt-8 grid grid-cols-2 gap-px border border-gold-400/20 bg-gold-400/15">
-                <PersonCard
-                  name={site.founder.name}
-                  role={site.founder.role}
-                  phone={site.contact.phone}
-                />
-                <PersonCard
-                  name={site.associate.name}
-                  role={site.associate.role}
-                  phone={site.contact.altPhone}
-                />
               </div>
             </Reveal>
           </div>
@@ -213,7 +290,11 @@ function Card({ icon, label, value, sub, href }) {
     </div>
   );
   return href ? (
-    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+    <a
+      href={href}
+      target={href.startsWith("http") ? "_blank" : undefined}
+      rel="noreferrer"
+    >
       {body}
     </a>
   ) : (
@@ -224,7 +305,9 @@ function Card({ icon, label, value, sub, href }) {
 function PersonCard({ name, role, phone }) {
   return (
     <div className="bg-ink-900 p-6">
-      <p className="font-mono text-[0.65rem] uppercase tracking-widest text-gold-400/80">{role}</p>
+      <p className="font-mono text-[0.65rem] uppercase tracking-widest text-gold-400/80">
+        {role}
+      </p>
       <p className="mt-3 font-display text-lg text-bone-50">{name}</p>
       <a
         href={`tel:${phone}`}
@@ -240,13 +323,15 @@ function PersonCard({ name, role, phone }) {
 function Field({ label, name, type = "text", placeholder, required }) {
   return (
     <label className="block">
-      <span className="font-mono text-[0.65rem] uppercase tracking-[0.24em] text-bone-100/50">{label}</span>
+      <span className="font-mono text-[0.65rem] uppercase tracking-[0.24em] text-bone-100/50">
+        {label}
+      </span>
       <input
         type={type}
         name={name}
         required={required}
         placeholder={placeholder}
-        className="mt-3 block w-full border-b border-gold-400/30 bg-transparent py-3 text-base text-bone-50 placeholder:text-bone-100/30 focus:border-gold-400 focus:outline-none transition"
+        className="mt-2 block w-full border-b border-gold-400/30 bg-transparent py-2.5 text-sm text-bone-50 placeholder:text-bone-100/30 focus:border-gold-400 focus:outline-none transition"
       />
     </label>
   );
@@ -255,12 +340,14 @@ function Field({ label, name, type = "text", placeholder, required }) {
 function TextArea({ label, name, rows = 4, placeholder }) {
   return (
     <label className="block">
-      <span className="font-mono text-[0.65rem] uppercase tracking-[0.24em] text-bone-100/50">{label}</span>
+      <span className="font-mono text-[0.65rem] uppercase tracking-[0.24em] text-bone-100/50">
+        {label}
+      </span>
       <textarea
         name={name}
         rows={rows}
         placeholder={placeholder}
-        className="mt-3 block w-full resize-none border-b border-gold-400/30 bg-transparent py-3 text-base text-bone-50 placeholder:text-bone-100/30 focus:border-gold-400 focus:outline-none transition"
+        className="mt-2 block w-full resize-none border-b border-gold-400/30 bg-transparent py-2.5 text-sm text-bone-50 placeholder:text-bone-100/30 focus:border-gold-400 focus:outline-none transition"
       />
     </label>
   );
@@ -269,12 +356,21 @@ function TextArea({ label, name, rows = 4, placeholder }) {
 function SelectField({ label, name, children }) {
   return (
     <label className="block">
-      <span className="font-mono text-[0.65rem] uppercase tracking-[0.24em] text-bone-100/50">{label}</span>
+      <span className="font-mono text-[0.65rem] uppercase tracking-[0.24em] text-bone-100/50">
+        {label}
+      </span>
       <select
         name={name}
         defaultValue=""
-        className="mt-3 block w-full border-b border-gold-400/30 bg-transparent py-3 text-base text-bone-50 focus:border-gold-400 focus:outline-none transition appearance-none"
-        style={{ backgroundImage: "linear-gradient(45deg, transparent 50%, #c9a24a 50%), linear-gradient(135deg, #c9a24a 50%, transparent 50%)", backgroundPosition: "calc(100% - 18px) center, calc(100% - 12px) center", backgroundSize: "6px 6px, 6px 6px", backgroundRepeat: "no-repeat" }}
+        className="mt-2 block w-full border-b border-gold-400/30 bg-transparent py-2.5 text-sm text-bone-50 focus:border-gold-400 focus:outline-none transition appearance-none"
+        style={{
+          backgroundImage:
+            "linear-gradient(45deg, transparent 50%, #c9a24a 50%), linear-gradient(135deg, #c9a24a 50%, transparent 50%)",
+          backgroundPosition:
+            "calc(100% - 18px) center, calc(100% - 12px) center",
+          backgroundSize: "6px 6px, 6px 6px",
+          backgroundRepeat: "no-repeat",
+        }}
       >
         {children}
       </select>
