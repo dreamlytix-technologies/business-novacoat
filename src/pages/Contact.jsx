@@ -30,6 +30,11 @@ export default function Contact() {
     }
     delete payload._honey;
 
+    const enquirerName =
+      typeof payload.name === "string" && payload.name.trim()
+        ? payload.name.trim()
+        : "Novacoat website";
+
     setError("");
     setSubmitting(true);
     try {
@@ -42,7 +47,7 @@ export default function Contact() {
         body: JSON.stringify({
           access_key: import.meta.env.VITE_WEB3FORMS_KEY,
           ...payload,
-          subject: `New enquiry from ${payload.name || "Novacoat website"}`,
+          subject: `New enquiry from ${enquirerName}`,
           from_name: "Novacoat Website",
         }),
       });
