@@ -52,8 +52,8 @@
   }
 
   ::selection {
-    background: rgba(201, 162, 74, 0.4);
-    color: #fbf9f4;
+    background: rgba(201, 162, 74, 0.85);
+    color: #050a18;
   }
 
   /* Custom scrollbar */
