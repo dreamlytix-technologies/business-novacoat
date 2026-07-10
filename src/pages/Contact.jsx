@@ -221,7 +221,7 @@ export default function Contact() {
                       disabled={submitting}
                       className="group inline-flex items-center gap-4 bg-gold-400 px-7 py-4 font-mono text-xs uppercase tracking-[0.24em] text-ink-950 transition hover:bg-gold-300 disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      {submitting ? "Sending…" : "Send the message"}
+                      {submitting ? "Sending…" : "Send the message"}{" "}
                       <ArrowUpRight
                         size={16}
                         className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

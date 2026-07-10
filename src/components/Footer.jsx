@@ -27,14 +27,14 @@ export default function Footer() {
               to="/contact"
               className="group inline-flex items-center gap-4 bg-gold-400 px-7 py-5 font-mono text-xs uppercase tracking-[0.24em] text-ink-950 transition hover:bg-gold-300"
             >
-              Book a Free Site Visit
+              Book a Free Site Visit{" "}
               <ArrowUpRight size={16} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
             <Link
               to="/pricing"
               className="group inline-flex items-center gap-4 border border-gold-400/40 px-7 py-5 font-mono text-xs uppercase tracking-[0.24em] text-bone-100 transition hover:border-gold-400 hover:text-bone-50"
             >
-              See Pricing
+              See Pricing{" "}
               <span aria-hidden className="text-gold-400 transition group-hover:translate-x-0.5">→</span>
             </Link>
             <a

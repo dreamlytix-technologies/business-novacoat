@@ -53,7 +53,7 @@ export default function Navbar() {
             >
               {({ isActive }) => (
                 <>
-                  {l.label}
+                  {l.label}{" "}
                   <span
                     className={`pointer-events-none absolute -bottom-2 left-1/2 h-px -translate-x-1/2 bg-gold-400 transition-all duration-500 ${
                       isActive ? "w-6 opacity-100" : "w-0 opacity-0"
@@ -70,7 +70,7 @@ export default function Navbar() {
             to="/contact"
             className="group inline-flex items-center gap-3 border border-gold-400/70 bg-transparent px-5 py-2.5 font-mono text-[0.7rem] uppercase tracking-[0.22em] text-gold-200 transition hover:bg-gold-400 hover:text-ink-950"
           >
-            Get a Quote
+            Get a Quote{" "}
             <span aria-hidden className="inline-block transition group-hover:translate-x-0.5">→</span>
           </Link>
         </div>
@@ -100,7 +100,7 @@ export default function Navbar() {
                   }`
                 }
               >
-                {l.label}
+                {l.label}{" "}
                 <span aria-hidden className="text-bone-100/30">→</span>
               </NavLink>
             ))}

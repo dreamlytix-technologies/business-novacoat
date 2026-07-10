@@ -192,7 +192,7 @@
 
   /* Pulse line for scroll indicator */
   @keyframes scrollPulse {
-    0%, 100% { transform: scaleY(0); transform-origin: top; }
+    0% { transform: scaleY(0); transform-origin: top; }
     50% { transform: scaleY(1); transform-origin: top; }
     51% { transform: scaleY(1); transform-origin: bottom; }
     100% { transform: scaleY(0); transform-origin: bottom; }

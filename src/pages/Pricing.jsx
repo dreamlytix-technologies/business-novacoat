@@ -117,7 +117,7 @@ export default function Pricing() {
               to="/contact"
               className="group inline-flex items-center gap-4 bg-gold-400 px-8 py-5 font-mono text-xs uppercase tracking-[0.24em] text-ink-950 transition hover:bg-gold-300"
             >
-              Book the visit
+              Book the visit{" "}
               <ArrowUpRight size={16} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
           </div>

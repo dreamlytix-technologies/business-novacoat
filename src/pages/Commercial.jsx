@@ -136,14 +136,14 @@ export default function Commercial() {
                 to="/contact"
                 className="group inline-flex items-center gap-4 bg-gold-400 px-8 py-5 font-mono text-xs uppercase tracking-[0.24em] text-ink-950 transition hover:bg-gold-300"
               >
-                Request a site visit
+                Request a site visit{" "}
                 <ArrowUpRight size={16} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
               <Link
                 to="/services"
                 className="group inline-flex items-center gap-3 border border-gold-400/40 px-8 py-5 font-mono text-xs uppercase tracking-[0.24em] text-bone-50 transition hover:border-gold-400 hover:bg-gold-400/5"
               >
-                See all services
+                See all services{" "}
                 <span aria-hidden>→</span>
               </Link>
             </div>

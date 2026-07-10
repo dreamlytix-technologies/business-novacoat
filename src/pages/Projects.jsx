@@ -48,14 +48,14 @@ export default function Projects() {
                     className="group inline-flex items-center gap-4 bg-gold-400 px-8 py-5 font-mono text-xs uppercase tracking-[0.24em] text-ink-950 transition hover:bg-gold-300"
                   >
                     <MessageCircle size={16} />
-                    Request on WhatsApp
+                    Request on WhatsApp{" "}
                     <ArrowUpRight size={16} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
                   <Link
                     to="/services"
                     className="group inline-flex items-center gap-3 border border-gold-400/40 px-8 py-5 font-mono text-xs uppercase tracking-[0.24em] text-bone-50 transition hover:border-gold-400 hover:bg-gold-400/5"
                   >
-                    Browse services
+                    Browse services{" "}
                     <span aria-hidden>→</span>
                   </Link>
                 </div>

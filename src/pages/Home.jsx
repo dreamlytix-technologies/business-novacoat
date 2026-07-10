@@ -69,7 +69,7 @@ function Hero() {
               to="/services"
               className="link-gold mt-6 inline-flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.28em] text-bone-50"
             >
-              Browse the catalogue
+              Browse the catalogue{" "}
               <span aria-hidden>→</span>
             </Link>
           </div>
@@ -82,14 +82,14 @@ function Hero() {
               to="/contact"
               className="group inline-flex items-center gap-4 bg-gold-400 px-8 py-5 font-mono text-xs uppercase tracking-[0.24em] text-ink-950 transition hover:bg-gold-300"
             >
-              Book a free site visit
+              Book a free site visit{" "}
               <ArrowUpRight size={16} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
             <Link
               to="/services"
               className="group inline-flex items-center gap-3 border border-gold-400/40 px-8 py-5 font-mono text-xs uppercase tracking-[0.24em] text-bone-50 transition hover:border-gold-400 hover:bg-gold-400/5"
             >
-              See our services
+              See our services{" "}
               <span aria-hidden>→</span>
             </Link>
             <span className="ml-2 font-mono text-[0.7rem] tracking-[0.24em] text-bone-100/40 uppercase">
@@ -192,7 +192,7 @@ function ServicesIndex() {
               to="/services"
               className="link-gold inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.28em] text-bone-50"
             >
-              All services
+              All services{" "}
               <span aria-hidden>→</span>
             </Link>
           </Reveal>
