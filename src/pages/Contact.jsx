@@ -144,7 +144,7 @@ export default function Contact() {
                     >
                       {site.contact.phone}
                     </a>
-                    .
+                    {"."}
                   </p>
                 </div>
               </Reveal>

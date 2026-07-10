@@ -124,8 +124,10 @@ function TickerStrip() {
   return (
     <div className="overflow-hidden border-y border-gold-400/15 bg-ink-900">
       <div className="flex marquee-track whitespace-nowrap py-4">
-        {[...items, ...items, ...items].map((t, i) => (
-          <span key={i} className="flex items-center gap-12 px-6 font-mono text-[0.7rem] tracking-[0.32em] uppercase text-bone-100/60">
+        {["a", "b", "c"].flatMap((copy) =>
+          items.map((t) => ({ id: `${copy}-${t}`, t }))
+        ).map(({ id, t }) => (
+          <span key={id} className="flex items-center gap-12 px-6 font-mono text-[0.7rem] tracking-[0.32em] uppercase text-bone-100/60">
             <span className="text-gold-400/70">✦</span>
             {t}
           </span>
