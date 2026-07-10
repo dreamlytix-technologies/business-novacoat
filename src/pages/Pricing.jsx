@@ -55,8 +55,8 @@ export default function Pricing() {
                         </p>
                       </div>
                     </div>
-                    {s.pricing.map((p, j) => (
-                      <div key={j} className="col-span-2">
+                    {s.pricing.map((p) => (
+                      <div key={p.tier} className="col-span-2">
                         <p className="font-mono text-base text-bone-50">{p.range}</p>
                         <p className="mt-1 text-xs text-bone-100/50">{p.note}</p>
                       </div>
@@ -83,7 +83,7 @@ export default function Pricing() {
                   </p>
                   <div className="mt-5 space-y-3">
                     {s.pricing.map((p, j) => (
-                      <div key={j} className="flex items-center justify-between border-t border-gold-400/15 pt-3">
+                      <div key={p.tier} className="flex items-center justify-between border-t border-gold-400/15 pt-3">
                         <p className="font-mono text-[0.7rem] uppercase tracking-widest text-bone-100/50">
                           {tierLabels[j]}
                         </p>
