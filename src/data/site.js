@@ -30,9 +30,8 @@ export const site = {
   },
   social: [
     { label: "Facebook", href: "https://www.facebook.com/share/1HKEnCnfTF/", short: "FB" },
-    { label: "Instagram", href: "https://instagram.com/", short: "IG" },
+    { label: "Instagram", href: "https://www.instagram.com/novacoat_painting_services", short: "IG" },
     { label: "WhatsApp", href: "https://wa.me/919800667090", short: "WA" },
-    { label: "YouTube", href: "https://youtube.com/", short: "YT" },
   ],
   certifications: [
     { label: "GSTIN", value: "19ETDPD1549H1ZP" },

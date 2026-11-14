@@ -175,8 +175,19 @@ export default function Contact() {
                     <Field
                       label="Phone"
                       name="phone"
+                      type="tel"
                       placeholder="Mobile number"
                       required
+                      inputMode="numeric"
+                      autoComplete="tel-national"
+                      maxLength={10}
+                      pattern="[6-9][0-9]{9}"
+                      title="Enter a valid 10-digit mobile number"
+                      onInput={(e) => {
+                        e.currentTarget.value = e.currentTarget.value
+                          .replace(/\D/g, "")
+                          .slice(0, 10);
+                      }}
                     />
                   </div>
                 </Reveal>
@@ -325,7 +336,7 @@ function PersonCard({ name, role, phone }) {
   );
 }
 
-function Field({ label, name, type = "text", placeholder, required }) {
+function Field({ label, name, type = "text", placeholder, required, ...rest }) {
   return (
     <label className="block">
       <span className="font-mono text-[0.65rem] uppercase tracking-[0.24em] text-bone-100/50">
@@ -336,6 +347,7 @@ function Field({ label, name, type = "text", placeholder, required }) {
         name={name}
         required={required}
         placeholder={placeholder}
+        {...rest}
         className="mt-2 block w-full border-b border-gold-400/30 bg-transparent py-2.5 text-sm text-bone-50 placeholder:text-bone-100/30 focus:border-gold-400 focus:outline-none transition"
       />
     </label>
@@ -367,7 +379,7 @@ function SelectField({ label, name, children }) {
       <select
         name={name}
         defaultValue=""
-        className="mt-2 block w-full border-b border-gold-400/30 bg-transparent py-2.5 text-sm text-bone-50 focus:border-gold-400 focus:outline-none transition appearance-none"
+        className="nc-select mt-2 block w-full border-b border-gold-400/30 bg-transparent py-2.5 text-sm text-bone-50 focus:border-gold-400 focus:outline-none transition appearance-none [color-scheme:dark] [&_option]:bg-ink-900 [&_option]:text-bone-50 [&_option]:px-3 [&_option]:py-1.5"
         style={{
           backgroundImage:
             "linear-gradient(45deg, transparent 50%, #c9a24a 50%), linear-gradient(135deg, #c9a24a 50%, transparent 50%)",

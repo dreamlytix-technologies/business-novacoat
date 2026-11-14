@@ -4,6 +4,9 @@ import Logo from "./Logo.jsx";
 import { site } from "../data/site.js";
 import { services } from "../data/services.js";
 
+// Services listed in the footer (Surface Preparation & Renovation is left out on purpose).
+const footerServices = services.filter((s) => s.slug !== "surface-prep-renovation");
+
 const company = [
   { to: "/about", label: "About" },
   { to: "/projects", label: "Projects" },
@@ -63,7 +66,7 @@ export default function Footer() {
           <div className="lg:col-span-3">
             <p className="eyebrow text-gold-400/80">Services</p>
             <ul className="mt-6 space-y-3">
-              {services.map((s) => (
+              {footerServices.map((s) => (
                 <li key={s.slug}>
                   <Link
                     to={`/services/${s.slug}`}
@@ -118,11 +121,49 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-gold-400/10 pt-8 text-xs text-bone-100/40 lg:flex-row lg:items-center">
-          <div className="font-mono uppercase tracking-[0.2em]">
-            <span>© {new Date().getFullYear()} Novacoat</span>
-          </div>
-          <p className="font-display italic text-bone-100/40">{site.motto}</p>
+        <div className="relative mt-16 grid gap-6 pt-8 font-body text-sm text-bone-100/45 lg:grid-cols-3 lg:items-center">
+          {/* Gold hairline that fades out at both ends */}
+          <span
+            aria-hidden
+            className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-gold-400/40 to-transparent"
+          />
+
+          <p>
+            © 2026{" "}
+            <span className="font-display tracking-wide text-bone-50">
+              Nova<span className="text-gold-300">coat</span>
+            </span>
+            <span aria-hidden className="mx-2 text-gold-400/60">◆</span>
+            All rights reserved.
+          </p>
+
+          <p className="font-display italic text-bone-100/40 lg:text-center">{site.motto}</p>
+
+          <a
+            href="https://dreamlytix.com/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Crafted by Dreamlytix (opens in a new tab)"
+            className="group inline-flex items-center gap-2.5 justify-self-start lg:justify-self-end"
+          >
+            <span aria-hidden className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-gold-400/70 motion-safe:animate-ping" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-gold-400" />
+            </span>
+            <span className="transition group-hover:text-bone-100/70">Crafted by</span>
+            <span className="relative font-display text-base italic text-gold-300 transition group-hover:text-gold-100">
+              Dreamlytix
+              <span
+                aria-hidden
+                className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-linear-to-r from-gold-400 to-gold-100 transition-transform duration-500 group-hover:scale-x-100"
+              />
+            </span>
+            <ArrowUpRight
+              size={14}
+              aria-hidden
+              className="text-gold-400 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold-200"
+            />
+          </a>
         </div>
       </div>
     </footer>
