@@ -4,10 +4,12 @@ import PageHeader from "../components/PageHeader.jsx";
 import Reveal from "../components/Reveal.jsx";
 import SectionLabel from "../components/SectionLabel.jsx";
 import { commercial } from "../data/commercial.js";
+import Seo from "../components/Seo.jsx";
 
 export default function Commercial() {
   return (
     <>
+      <Seo title="Commercial Painting & Coatings" description="Professional painting, waterproofing and industrial coatings for offices, factories, institutions and builders. B2B and tender-ready solutions from NOVACOAT." />
       <PageHeader
         eyebrow="Commercial · B2B Solutions"
         title="Professional finishes."

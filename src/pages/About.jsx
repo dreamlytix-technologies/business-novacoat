@@ -4,8 +4,9 @@ import PageHeader from "../components/PageHeader.jsx";
 import Reveal from "../components/Reveal.jsx";
 import SectionLabel from "../components/SectionLabel.jsx";
 import { stats } from "../data/content.js";
-import animeshPortrait from "../assets/team/animesh.jpg";
+import animeshPortrait from "../assets/team/animesh.webp";
 import { site } from "../data/site.js";
+import Seo from "../components/Seo.jsx";
 
 const team = [
   {
@@ -34,6 +35,7 @@ const team = [
 export default function About() {
   return (
     <>
+      <Seo title="About Us" description="NOVACOAT is a Murshidabad-based painting and coating company founded in 2018 by Animesh Das. Meet the team and the standards behind every finish." />
       <PageHeader
         eyebrow="About · 2018 — Today"
         title="Builders of"
@@ -43,7 +45,7 @@ export default function About() {
             We started Novacoat to bring discipline back into the painting trade. Premium materials, trained crews, written quotes, written assurances — applied to every kind of surface a business or home will ever need.
           </>
         }
-        image="https://images.unsplash.com/photo-1604754742629-3e5728249d73?q=80&w=2070&auto=format&fit=crop"
+        image="https://images.unsplash.com/photo-1604754742629-3e5728249d73?q=60&w=1600&auto=format&fit=crop"
       />
 
       {/* Mission */}
@@ -141,7 +143,7 @@ export default function About() {
             className="absolute inset-0 bg-cover bg-center opacity-20"
             style={{
               backgroundImage:
-                "url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=2070&auto=format&fit=crop')",
+                "url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=60&w=1600&auto=format&fit=crop')",
             }}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/80 to-ink-950/30" />

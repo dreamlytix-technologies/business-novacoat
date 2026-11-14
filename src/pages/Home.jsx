@@ -4,12 +4,14 @@ import Reveal from "../components/Reveal.jsx";
 import SectionLabel from "../components/SectionLabel.jsx";
 import { services } from "../data/services.js";
 import { surfaces, process, valuePromises, stats } from "../data/content.js";
-import animeshPortrait from "../assets/team/animesh.jpg";
+import animeshPortrait from "../assets/team/animesh.webp";
 import { site } from "../data/site.js";
+import Seo from "../components/Seo.jsx";
 
 export default function Home() {
   return (
     <>
+      <Seo description="Premium interior and exterior painting, waterproofing, luxury wall finishes and specialised coatings in Murshidabad, West Bengal. Book a free site visit with NOVACOAT." />
       <Hero />
       <TickerStrip />
       <ManifestoSection />
@@ -32,7 +34,7 @@ function Hero() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop')",
+              "url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=60&w=1600&auto=format&fit=crop')",
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/30" />

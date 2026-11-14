@@ -1,9 +1,9 @@
-import surfaceLiving from "../assets/services/surface-living.jpg";
-import surfaceBedroom from "../assets/services/surface-bedroom.jpg";
-import surfaceDining from "../assets/services/surface-dining.jpg";
-import surfaceOffice from "../assets/services/surface-office.jpg";
-import surfaceTerrace from "../assets/services/surface-terrace.jpg";
-import surfaceIndustrial from "../assets/services/surface-industrial.jpg";
+import surfaceLiving from "../assets/services/surface-living.webp";
+import surfaceBedroom from "../assets/services/surface-bedroom.webp";
+import surfaceDining from "../assets/services/surface-dining.webp";
+import surfaceOffice from "../assets/services/surface-office.webp";
+import surfaceTerrace from "../assets/services/surface-terrace.webp";
+import surfaceIndustrial from "../assets/services/surface-industrial.webp";
 
 export const surfaces = [
   { label: "Living Rooms", image: surfaceLiving },

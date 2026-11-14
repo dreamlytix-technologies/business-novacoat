@@ -4,6 +4,7 @@ import PageHeader from "../components/PageHeader.jsx";
 import Reveal from "../components/Reveal.jsx";
 import SectionLabel from "../components/SectionLabel.jsx";
 import { site } from "../data/site.js";
+import Seo from "../components/Seo.jsx";
 
 export default function Projects() {
   const whatsappHref = `https://wa.me/91${site.contact.phone}?text=${encodeURIComponent(
@@ -12,6 +13,7 @@ export default function Projects() {
 
   return (
     <>
+      <Seo title="Projects" description="NOVACOAT painting, waterproofing and coating projects across West Bengal. Our portfolio is coming soon; ask us for references on WhatsApp." />
       <PageHeader
         eyebrow="Projects · Coming soon"
         title="The work,"

@@ -4,10 +4,12 @@ import PageHeader from "../components/PageHeader.jsx";
 import Reveal from "../components/Reveal.jsx";
 import SectionLabel from "../components/SectionLabel.jsx";
 import { services } from "../data/services.js";
+import Seo from "../components/Seo.jsx";
 
 export default function Services() {
   return (
     <>
+      <Seo title="Painting & Waterproofing Services" description="Seven service lines: interior and exterior painting, waterproofing, luxury wall finishes, wood and metal finishes, specialised coatings and surface renovation." />
       <PageHeader
         eyebrow="Services · 07 disciplines"
         title="A catalogue,"
@@ -17,7 +19,7 @@ export default function Services() {
             Seven service lines, four pricing tiers per service, one standard of execution. Pick the surface — we'll specify the system, the materials and the day we sign it off.
           </>
         }
-        image="https://images.unsplash.com/photo-1503594384566-461fe158e797?q=80&w=2070&auto=format&fit=crop"
+        image="https://images.unsplash.com/photo-1503594384566-461fe158e797?q=60&w=1600&auto=format&fit=crop"
       />
 
       <section className="py-24 lg:py-32">

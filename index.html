@@ -1,23 +1,110 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a1832" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Primary SEO (per-page values are set at runtime by src/components/Seo.jsx) -->
+    <title>NOVACOAT — Premium Painting & Waterproofing in West Bengal</title>
     <meta
       name="description"
-      content="NOVACOAT — Premium painting, waterproofing & specialised coating solutions. We coat, you trust. Serving West Bengal and businesses across India."
+      content="Premium interior and exterior painting, waterproofing, luxury wall finishes and specialised coatings in Murshidabad, West Bengal. Book a free site visit with NOVACOAT."
     />
-    <title>NOVACOAT — Premium Finish. Lasting Impression.</title>
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://novacoat.co.in/" />
+    <meta name="author" content="NOVACOAT" />
+    <meta name="geo.region" content="IN-WB" />
+    <meta name="geo.placename" content="Murshidabad" />
+
+    <!-- Open Graph / social share previews (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NOVACOAT" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="NOVACOAT — Premium Painting & Waterproofing in West Bengal" />
+    <meta
+      property="og:description"
+      content="Premium interior and exterior painting, waterproofing, luxury wall finishes and specialised coatings in Murshidabad, West Bengal. Book a free site visit with NOVACOAT."
+    />
+    <meta property="og:url" content="https://novacoat.co.in/" />
+    <meta property="og:image" content="https://novacoat.co.in/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NOVACOAT premium exterior painting" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NOVACOAT — Premium Painting & Waterproofing in West Bengal" />
+    <meta
+      name="twitter:description"
+      content="Premium interior and exterior painting, waterproofing, luxury wall finishes and specialised coatings in Murshidabad, West Bengal."
+    />
+    <meta name="twitter:image" content="https://novacoat.co.in/og-image.jpg" />
+
+    <!-- Icons & PWA manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Home hero background (largest above-the-fold image) -->
+    <link rel="preconnect" href="https://images.unsplash.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Structured data: the business (Google Search / Maps rich results) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HousePainter",
+        "@id": "https://novacoat.co.in/#business",
+        "name": "NOVACOAT Painting Services",
+        "alternateName": "NOVACOAT",
+        "slogan": "We Coat. You Trust.",
+        "description": "Premium painting, waterproofing and specialised coating solutions in Murshidabad, West Bengal.",
+        "url": "https://novacoat.co.in/",
+        "logo": "https://novacoat.co.in/icon-512.png",
+        "image": "https://novacoat.co.in/og-image.jpg",
+        "telephone": "+91-9800667090",
+        "email": "info@novacoat.co.in",
+        "foundingDate": "2018",
+        "founder": { "@type": "Person", "name": "Animesh Das" },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Village Gangin, PO Gangin",
+          "addressLocality": "Murshidabad",
+          "addressRegion": "West Bengal",
+          "postalCode": "742223",
+          "addressCountry": "IN"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 24.5268, "longitude": 88.0544 },
+        "areaServed": { "@type": "State", "name": "West Bengal" },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "09:00",
+            "closes": "19:00"
+          }
+        ],
+        "sameAs": [
+          "https://www.facebook.com/share/1HKEnCnfTF/",
+          "https://www.instagram.com/novacoat_painting_services"
+        ]
+      }
+    </script>
   </head>
   <body>
+    <noscript>
+      <p style="color:#f5f1e8;background:#050a18;padding:24px;font-family:sans-serif">
+        NOVACOAT — premium painting &amp; waterproofing in Murshidabad, West Bengal.
+        Please enable JavaScript to view this site, or call us on
+        <a href="tel:+919800667090" style="color:#c9a24a">+91 98006 67090</a>.
+      </p>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
