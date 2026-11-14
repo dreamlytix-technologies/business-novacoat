@@ -4,12 +4,14 @@ import PageHeader from "../components/PageHeader.jsx";
 import Reveal from "../components/Reveal.jsx";
 import SectionLabel from "../components/SectionLabel.jsx";
 import { services } from "../data/services.js";
+import Seo from "../components/Seo.jsx";
 
 const tierLabels = ["Basic", "Standard", "Premium", "Luxury"];
 
 export default function Pricing() {
   return (
     <>
+      <Seo title="Pricing" description="Transparent painting and waterproofing pricing in four tiers. See what each package includes, then book a free site visit for an exact quote." />
       <PageHeader
         eyebrow="Pricing · Transparent"
         title="Four tiers."
@@ -19,7 +21,7 @@ export default function Pricing() {
             Every Novacoat service is priced across four tiers — from cost-effective standard finishes to designer luxury systems. Final quotes depend on area, surface condition, height and material selection.
           </>
         }
-        image="https://images.unsplash.com/photo-1604754742629-3e5728249d73?q=80&w=2070&auto=format&fit=crop"
+        image="https://images.unsplash.com/photo-1604754742629-3e5728249d73?q=60&w=1600&auto=format&fit=crop"
       />
 
       <section className="py-24 lg:py-32">

@@ -1,4 +1,4 @@
-import commercialHero from "../assets/services/commercial-hero.jpg";
+import commercialHero from "../assets/services/commercial-hero.webp";
 
 export const commercial = {
   hero: commercialHero,

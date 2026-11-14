@@ -1,9 +1,12 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "../components/Reveal.jsx";
+import Seo from "../components/Seo.jsx";
 
 export default function NotFound() {
   return (
+    <>
+      <Seo title="Page not found" description="The page you were looking for doesn't exist. Browse NOVACOAT painting and waterproofing services instead." noindex />
     <section className="relative flex min-h-[100svh] items-center bg-ink-950 py-32">
       <div className="pinstripe absolute inset-0 opacity-30" />
       <div className="relative mx-auto max-w-[1400px] px-6 lg:px-10">
@@ -43,5 +46,6 @@ export default function NotFound() {
         </Reveal>
       </div>
     </section>
+    </>
   );
 }

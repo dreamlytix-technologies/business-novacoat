@@ -1,18 +1,24 @@
-import { useEffect, useRef } from "react";
+import { lazy, useEffect, useRef } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import Layout from "./components/Layout.jsx";
 import Home from "./pages/Home.jsx";
-import About from "./pages/About.jsx";
-import Services from "./pages/Services.jsx";
-import ServiceDetail from "./pages/ServiceDetail.jsx";
-import Pricing from "./pages/Pricing.jsx";
-import Projects from "./pages/Projects.jsx";
-import Commercial from "./pages/Commercial.jsx";
-import Contact from "./pages/Contact.jsx";
-import NotFound from "./pages/NotFound.jsx";
 
-const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID;
+// Home ships in the main bundle (it's the landing page); every other page is
+// split into its own chunk and only downloaded when visited.
+const About = lazy(() => import("./pages/About.jsx"));
+const Services = lazy(() => import("./pages/Services.jsx"));
+const ServiceDetail = lazy(() => import("./pages/ServiceDetail.jsx"));
+const Pricing = lazy(() => import("./pages/Pricing.jsx"));
+const Projects = lazy(() => import("./pages/Projects.jsx"));
+const Commercial = lazy(() => import("./pages/Commercial.jsx"));
+const Contact = lazy(() => import("./pages/Contact.jsx"));
+const NotFound = lazy(() => import("./pages/NotFound.jsx"));
+
+// Only accept a real GA4 ID (G-XXXXXXXX); anything else (blank, placeholder,
+// typo) disables GA instead of injecting a bad value into a script URL.
+const RAW_GA_ID = (import.meta.env.VITE_GA_MEASUREMENT_ID || "").trim();
+const GA_MEASUREMENT_ID = /^G-[A-Z0-9]{4,20}$/.test(RAW_GA_ID) ? RAW_GA_ID : "";
 
 // Loads Google Analytics (gtag.js) once and records a page_view on every route
 // change. No-ops entirely when VITE_GA_MEASUREMENT_ID is unset. Must render

@@ -12,6 +12,7 @@ import Reveal from "../components/Reveal.jsx";
 import SectionLabel from "../components/SectionLabel.jsx";
 import { site } from "../data/site.js";
 import { services } from "../data/services.js";
+import Seo from "../components/Seo.jsx";
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
@@ -71,6 +72,7 @@ export default function Contact() {
 
   return (
     <>
+      <Seo title="Contact & Free Site Visit" description="Call 9800667090, WhatsApp or send a message to book a free site visit with NOVACOAT, painting and waterproofing specialists in Murshidabad, West Bengal." />
       <PageHeader
         eyebrow="Contact · Free site visit"
         title="Start with a"
@@ -82,7 +84,7 @@ export default function Contact() {
             site visit at your convenience — no obligation, no pressure.
           </>
         }
-        image="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop"
+        image="https://images.unsplash.com/photo-1497366216548-37526070297c?q=60&w=1600&auto=format&fit=crop"
       />
 
       {/* Contact cards */}
@@ -171,6 +173,8 @@ export default function Contact() {
                       name="name"
                       placeholder="Full name"
                       required
+                      autoComplete="name"
+                      maxLength={80}
                     />
                     <Field
                       label="Phone"
@@ -198,6 +202,8 @@ export default function Contact() {
                       name="email"
                       type="email"
                       placeholder="you@email.com"
+                      autoComplete="email"
+                      maxLength={120}
                     />
                     <SelectField label="Service Required" name="service">
                       <option value="">— Select a service —</option>
@@ -215,6 +221,8 @@ export default function Contact() {
                     label="City / Location"
                     name="city"
                     placeholder="Where's the project located?"
+                    autoComplete="address-level2"
+                    maxLength={100}
                   />
                 </Reveal>
                 <Reveal delay={0.15}>
@@ -223,6 +231,7 @@ export default function Contact() {
                     name="message"
                     placeholder="Approximate area, surface condition, timeline, anything we should know."
                     rows={4}
+                    maxLength={2000}
                   />
                 </Reveal>
                 <Reveal delay={0.2}>
@@ -354,7 +363,7 @@ function Field({ label, name, type = "text", placeholder, required, ...rest }) {
   );
 }
 
-function TextArea({ label, name, rows = 4, placeholder }) {
+function TextArea({ label, name, rows = 4, placeholder, ...rest }) {
   return (
     <label className="block">
       <span className="font-mono text-[0.65rem] uppercase tracking-[0.24em] text-bone-100/50">
@@ -364,6 +373,7 @@ function TextArea({ label, name, rows = 4, placeholder }) {
         name={name}
         rows={rows}
         placeholder={placeholder}
+        {...rest}
         className="mt-2 block w-full resize-none border-b border-gold-400/30 bg-transparent py-2.5 text-sm text-bone-50 placeholder:text-bone-100/30 focus:border-gold-400 focus:outline-none transition"
       />
     </label>

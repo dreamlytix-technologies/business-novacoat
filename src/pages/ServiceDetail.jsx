@@ -4,6 +4,13 @@ import Reveal from "../components/Reveal.jsx";
 import SectionLabel from "../components/SectionLabel.jsx";
 import { getService, services } from "../data/services.js";
 import { site } from "../data/site.js";
+import Seo, { SITE_URL } from "../components/Seo.jsx";
+
+// Trim to ~155 chars on a word boundary for the meta description.
+function metaDescription(text, max = 155) {
+  if (text.length <= max) return text;
+  return text.slice(0, text.lastIndexOf(" ", max - 1)).replace(/[\s,;:—–-]+$/, "") + "…";
+}
 
 export default function ServiceDetail() {
   const { slug } = useParams();
@@ -12,9 +19,36 @@ export default function ServiceDetail() {
 
   const idx = services.findIndex((s) => s.slug === slug);
   const next = services[(idx + 1) % services.length];
+  const url = `${SITE_URL}/services/${service.slug}`;
 
   return (
     <>
+      <Seo
+        title={`${service.title} in Murshidabad`}
+        description={metaDescription(service.summary)}
+        image={service.hero}
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Service",
+              name: service.title,
+              description: service.summary,
+              url,
+              provider: { "@id": `${SITE_URL}/#business` },
+              areaServed: { "@type": "State", name: "West Bengal" },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+                { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
+                { "@type": "ListItem", position: 3, name: service.title, item: url },
+              ],
+            },
+          ],
+        }}
+      />
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-gold-400/15 bg-ink-950 pt-40 pb-24 lg:pt-48">
         <div className="pointer-events-none absolute inset-0">

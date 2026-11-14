@@ -1,13 +1,13 @@
 // All Novacoat services drawn verbatim from the company's print brochures.
 // Hero imagery cropped from brochure scans under src/assets/services/.
 
-import interiorHero from "../assets/services/interior-hero.jpg";
-import exteriorHero from "../assets/services/exterior-hero.jpg";
-import waterproofingHero from "../assets/services/waterproofing-hero.jpg";
-import luxuryWallHero from "../assets/services/luxury-wall-hero.jpg";
-import woodMetalHero from "../assets/services/wood-metal-hero.jpg";
-import coatingsHero from "../assets/services/coatings-hero.jpg";
-import surfacePrepHero from "../assets/services/surfaceprep-hero.jpg";
+import interiorHero from "../assets/services/interior-hero.webp";
+import exteriorHero from "../assets/services/exterior-hero.webp";
+import waterproofingHero from "../assets/services/waterproofing-hero.webp";
+import luxuryWallHero from "../assets/services/luxury-wall-hero.webp";
+import woodMetalHero from "../assets/services/wood-metal-hero.webp";
+import coatingsHero from "../assets/services/coatings-hero.webp";
+import surfacePrepHero from "../assets/services/surfaceprep-hero.webp";
 
 export const services = [
   {
