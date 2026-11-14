@@ -15,12 +15,12 @@ npm run dev      # start the dev server (http://localhost:5173)
 
 ## Scripts
 
-| Command           | Description                                  |
-| ----------------- | -------------------------------------------- |
-| `npm run dev`     | Start the Vite dev server with HMR           |
+| Command           | Description                                     |
+| ----------------- | ----------------------------------------------- |
+| `npm run dev`     | Start the Vite dev server with HMR              |
 | `npm run build`   | Produce an optimised production build (`dist/`) |
-| `npm run preview` | Preview the production build locally         |
-| `npm run lint`    | Run ESLint                                   |
+| `npm run preview` | Preview the production build locally            |
+| `npm run lint`    | Run ESLint                                      |
 
 ## Project structure
 
@@ -38,4 +38,4 @@ certifications — lives in `src/data/site.js`.
 ## Deployment
 
 `npm run build` outputs a static bundle to `dist/`, deployable to any static
-host (Vercel, Netlify, Cloudflare Pages, S3, …).
+host (Vercel, Netlify, Cloudflare Pages, S3).
