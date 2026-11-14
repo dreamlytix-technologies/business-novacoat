@@ -201,3 +201,55 @@
     animation: scrollPulse 2.4s ease-in-out infinite;
   }
 }
+
+/* ── Form select: stylable dropdown list ─────────────────────────────
+   Chrome/Edge (135+) support `appearance: base-select`, which lets us style
+   the opened option list (padding, colors, hover). Other browsers ignore this
+   block and fall back to the native list (dark bg/light text set in Contact.jsx). */
+@supports (appearance: base-select) {
+  .nc-select,
+  .nc-select::picker(select) {
+    appearance: base-select;
+  }
+
+  /* Keep the closed field looking like the other inputs (underline only). */
+  .nc-select {
+    border-width: 0 0 1px 0;
+    border-radius: 0;
+    padding-inline: 0 2rem;
+    cursor: pointer;
+  }
+  .nc-select::picker-icon {
+    display: none; /* we draw our own gold chevron */
+  }
+
+  .nc-select::picker(select) {
+    margin-top: 6px;
+    padding: 6px 0;
+    border: 1px solid color-mix(in srgb, var(--color-gold-400) 30%, transparent);
+    border-radius: 0;
+    background: var(--color-ink-900);
+    color: var(--color-bone-50);
+    box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.6);
+  }
+
+  .nc-select option {
+    padding: 10px 18px;
+    font-size: 0.875rem;
+    color: var(--color-bone-100);
+    background: transparent;
+    cursor: pointer;
+  }
+  .nc-select option::checkmark {
+    display: none;
+  }
+  .nc-select option:hover,
+  .nc-select option:focus-visible {
+    background: var(--color-ink-700);
+    color: var(--color-bone-50);
+    outline: none;
+  }
+  .nc-select option:checked {
+    color: var(--color-gold-300);
+  }
+}
