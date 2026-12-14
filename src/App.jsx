@@ -1,6 +1,5 @@
 import { lazy, useEffect, useRef } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
-import { Analytics } from "@vercel/analytics/react";
 import Layout from "./components/Layout.jsx";
 import Home from "./pages/Home.jsx";
 
@@ -61,9 +60,6 @@ function GoogleAnalytics() {
 export default function App() {
   return (
     <BrowserRouter>
-      {/* Vercel Web Analytics */}
-      <Analytics />
-
       {/* Google Analytics (gtag.js) with SPA page-view tracking */}
       <GoogleAnalytics />
 
