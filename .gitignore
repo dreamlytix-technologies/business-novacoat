@@ -38,3 +38,7 @@ next-env.d.ts
 
 # build output
 /dist
+
+# Documentation stays on the local machine
+/docs/
+/myDocs/
